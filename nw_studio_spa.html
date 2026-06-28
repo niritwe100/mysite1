@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NW – סטודיו לעיצוב גרפי וייעוץ מותג</title>
+    <!-- פונט יוקרתי ומודרני מגוגל פונטס -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@200;300;400;600;700;800&family=Platypi:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* הגדרות משתנים ועיצוב גלובלי */
+        :root {
+            --bg-dark: #111111;
+            --bg-light: #faf9f6;
+            --bg-card: #ffffff;
+            --text-dark: #1a1a1a;
+            --text-light: #ffffff;
+            --text-muted: #666666;
+            --accent: #bc9c6c; /* זהב יוקרתי מט */
+            --accent-hover: #a38455;
+            --border-color: #e5e5e1;
+            --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Assistant', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* סגנון כותרות */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        section {
+            padding: 100px 10%;
+            position: relative;
+        }
+
+        /* אנימציות כניסה בסיסיות */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: var(--transition);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* תפריט ניווט עליון */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(250, 249, 246, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: var(--text-dark);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active-link::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* כפתור המבורגר למובייל */
+        .burger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .burger div {
+            width: 25px;
+            height: 2px;
+            background-color: var(--text-dark);
+            transition: var(--transition);
+        }
+
+        /* כפתורים מעוצבים */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 0; /* מראה קוביסטי, נקי ויוקרתי */
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(188, 156, 108, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--text-dark);
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            transform: translateY(-3px);
+        }
+
+        /* אזור Hero */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding-top: 120px;
+            background-image: radial-gradient(circle at 80% 20%, rgba(188, 156, 108, 0.15) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            max-width: 750px;
+            z-index: 2;
+        }
+
+        .hero-subtitle {
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            line-height: 1.15;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #cccccc;
+            margin-bottom: 40px;
+            max-width: 600px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .hero-buttons .btn-outline {
+            border-color: var(--text-light);
+            color: var(--text-light);
+        }
+
+        .hero-buttons .btn-outline:hover {
+            background-color: var(--text-light);
+            color: var(--text-dark);
+        }
+
+        /* אזור עליי */
+        #about {
+            background-color: var(--bg-light);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            height: 500px;
+            background: linear-gradient(135deg, #1e1e1e 0%, #111111 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        /* אלמנט עיצובי מופשט במקום תמונה חיצונית */
+        .about-graphic {
+            width: 70%;
+            height: 70%;
+            border: 2px solid var(--accent);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 72px;
+            font-weight: 200;
+            letter-spacing: 10px;
+        }
+
+        .about-graphic::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid rgba(255,255,255,0.1);
+            pointer-events: none;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .section-heading {
+            font-size: 38px;
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            line-height: 1.3;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* אזור שירותים */
+        #services {
+            background-color: #f4f4f2;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 600px;
+            margin-right: auto;
+            margin-left: auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            padding: 50px 40px;
+            border-bottom: 3px solid transparent;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 30px;
+            fill: var(--accent);
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* אזור יתרונות */
+        #advantages {
+            background-color: var(--bg-light);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .advantages-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .advantage-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .advantage-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent);
+            background-color: rgba(188, 156, 108, 0.1);
+            min-width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .advantage-info h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .advantage-info p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* אזור תהליך עבודה */
+        #process {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        #process .section-heading {
+            color: var(--text-light);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .process-step {
+            position: relative;
+            padding: 30px 0;
+        }
+
+        .step-num {
+            font-size: 64px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.03);
+            position: absolute;
+            top: -20px;
+            right: 0;
+            line-height: 1;
+            transition: var(--transition);
+        }
+
+        .process-step:hover .step-num {
+            color: rgba(188, 156, 108, 0.15);
+        }
+
+        .step-title {
+            font-size: 18px;
+            color: var(--accent);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-desc {
+            color: #aaaaaa;
+            font-size: 14px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* אזור המלצות */
+        #testimonials {
+            background-color: var(--bg-light);
+            text-align: center;
+        }
+
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 50px auto 0 auto;
+            position: relative;
+        }
+
+        .testimonial-item {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .testimonial-item.active-quote {
+            display: block;
+        }
+
+        .quote-text {
+            font-size: 22px;
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .quote-author {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--accent);
+        }
+
+        .quote-company {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--border-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .dot.active-dot {
+            background-color: var(--accent);
+            width: 24px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* אזור שאלות נפוצות */
+        #faq {
+            background-color: #f4f4f2;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 50px auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-trigger {
+            padding: 24px 30px;
+            width: 100%;
+            text-align: right;
+            background: none;
+            border: none;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-icon {
+            font-size: 20px;
+            transition: var(--transition);
+            color: var(--accent);
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+            padding: 0 30px;
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        .faq-item.active .faq-content {
+            padding-bottom: 24px;
+            max-height: 300px;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+        }
+
+        /* אזור יצירת קשר */
+        #contact {
+            background-color: var(--bg-light);
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 80px;
+        }
+
+        .contact-info-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-details {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-method-icon {
+            width: 20px;
+            height: 20px;
+            fill: var(--accent);
+        }
+
+        .contact-form-wrapper {
+            background-color: var(--bg-card);
+            padding: 50px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.04);
+            position: relative;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid var(--border-color);
+            background-color: #fafafa;
+            color: var(--text-dark);
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+            background-color: var(--bg-card);
+        }
+
+        textarea.form-control {
+            resize: none;
+            height: 120px;
+        }
+
+        /* הודעת הצלחה חלקה לטופס */
+        .form-success-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            z-index: 5;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .form-success-overlay.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(188, 156, 108, 0.1);
+            color: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        /* פוטר */
+        footer {
+            background-color: var(--bg-dark);
+            color: #888888;
+            padding: 50px 10%;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            color: var(--text-light);
+            font-weight: 800;
+            font-size: 20px;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .footer-copy {
+            font-size: 14px;
+        }
+
+        /* רספונסיביות ומובייל */
+        @media (max-width: 1024px) {
+            section {
+                padding: 80px 6%;
+            }
+            #about, #advantages, #contact {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+            .about-image-wrapper {
+                height: 350px;
+            }
+            .hero-content h1 {
+                font-size: 42px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .burger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: -100%;
+                height: 100vh;
+                width: 75%;
+                background-color: var(--bg-dark);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 40px;
+                transition: var(--transition);
+                box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+            }
+
+            /* שינוי כיוון פתיחה עבור RTL */
+            .nav-links {
+                left: auto;
+                right: -100%;
+            }
+
+            .nav-container.nav-active .nav-links {
+                right: 0;
+            }
+
+            .nav-links a {
+                color: var(--text-light);
+                font-size: 18px;
+            }
+
+            /* אנימציית כפתור המבורגר */
+            .nav-container.nav-active .line1 {
+                transform: rotate(-45deg) translate(-5px, 6px);
+                background-color: var(--text-light);
+            }
+            .nav-container.nav-active .line2 {
+                opacity: 0;
+            }
+            .nav-container.nav-active .line3 {
+                transform: rotate(45deg) translate(-5px, -6px);
+                background-color: var(--text-light);
+            }
+
+            .hero-content h1 {
+                font-size: 34px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .contact-form-wrapper {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- תפריט ניווט עליון -->
+    <header>
+        <nav class="nav-container">
+            <a href="#hero" class="logo">NW<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-item active-link">בית</a></li>
+                <li><a href="#about" class="nav-item">עליי</a></li>
+                <li><a href="#services" class="nav-item">שירותים</a></li>
+                <li><a href="#advantages" class="nav-item">יתרונות</a></li>
+                <li><a href="#process" class="nav-item">תהליך</a></li>
+                <li><a href="#testimonials" class="nav-item">המלצות</a></li>
+                <li><a href="#faq" class="nav-item">שאלות נפוצות</a></li>
+                <li><a href="#contact" class="nav-item">יצירת קשר</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-content">
+                <span class="hero-subtitle">Studio NW / סטודיו בוטיק למיתוג</span>
+                <h1>עיצוב יוצא דופן לעסקים שרוצים להוביל ולבלוט</h1>
+                <p>אני מלווה עסקים קטנים ויוצרת עבורם נוכחות דיגיטלית מהפנטת, שפה גרפית אחידה ומיתוג ברשתות החברתיות שממיר צופים ללקוחות משלמים.</p>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">בואו נתחיל לעצב</a>
+                    <a href="#services" class="btn btn-outline">השירותים שלי</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- אזור עליי -->
+        <section id="about" class="reveal">
+            <div class="about-image-wrapper">
+                <div class="about-graphic">NW</div>
+            </div>
+            <div class="about-text">
+                <span class="section-title">הנשמה מאחורי הפיקסלים</span>
+                <h2 class="section-heading">נעים להכיר, אני ניקול ולדמן – מעצבת גרפית ואסטרטגית ויזואלית</h2>
+                <p>בסטודיו שלי אני מאמינה שעיצוב טוב הוא לא רק "יפה" – הוא כלי עסקי עוצמתי. המטרה שלי היא לקחת את החזון הייחודי של העסק שלכם, ולתרגם אותו למסרים ויזואליים חדים, יוקרתיים ומדויקים להפליא.</p>
+                <p>אני מתמחה בעבודה צמודה עם עסקים קטנים וצומחים (עד 4 עובדים), מתוך הבנה עמוקה של הצרכים הדינמיים שלכם והרצון לייצר בידול אמיתי בשוק תחרותי.</p>
+                <a href="#contact" class="btn btn-outline" style="margin-top: 15px;">שיחת ייעוץ ללא התחייבות</a>
+            </div>
+        </section>
+
+        <!-- אזור שירותים -->
+        <section id="services" class="reveal">
+            <div class="services-header">
+                <span class="section-title">מה אני עושה</span>
+                <h2 class="section-heading">שירותי פרימיום לעסק שלך</h2>
+            </div>
+            <div class="services-grid">
+                <!-- כרטיס שירות 1 -->
+                <div class="service-card">
+                    <svg class="service-icon" viewBox="0 0 24 24">
+                        <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 10h-4v4h-2v-4H7v-2h4V7h2v4h4v2z"/>
+                    </svg>
+                    <h3>עיצוב לרשתות חברתיות</h3>
+                    <p>יצירת גרידים מהפנטים לאינסטגרם, תבניות קבועות לסטוריז, קאברים ועיצובי פוסטים מותאמים אישית שמגדילים את המעורבות והחשיפה של העסק שלכם באופן מיידי.</p>
+                </div>
+                <!-- כרטיס שירות 2 -->
+                <div class="service-card">
+                    <svg class="service-icon" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                    <h3>ייעוץ וליווי ויזואלי למותג</h3>
+                    <p>פגישות אסטרטגיה ממוקדות שבהן ננתח את קהל היעד שלכם ונבנה ספר מותג וקוים מנחים שיעזרו לכם לשמור על נראות יוקרתית, מקצועית ואחידה בכל פלטפורמה.</p>
+                </div>
+                <!-- כרטיס שירות 3 -->
+                <div class="service-card">
+                    <svg class="service-icon" viewBox="0 0 24 24">
+                        <path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.22 19.58 10.57 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm1 14h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                    </svg>
+                    <h3>מיתוג דיגיטלי מקיף</h3>
+                    <p>עיצוב לוגו, בחירת פלטת צבעים יוקרתית, התאמת טיפוגרפיה ובניית כלל האלמנטים הגרפיים שהעסק שלכם צריך כדי לשדר אמינות ורמת גימור גבוהה ביותר.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- אזור יתרונות -->
+        <section id="advantages" class="reveal">
+            <div>
+                <span class="section-title">למה לעבוד איתי</span>
+                <h2 class="section-heading">השותפה הוויזואלית המושלמת לעסקים קטנים וממוקדים</h2>
+                <p style="color: var(--text-muted); margin-bottom: 30px;">כעסק קטן, אתם לא צריכים ללכת לאיבוד במשרדי פרסום גדולים. אתם צריכים אדם אחד שיקשיב לכם, יבין את המהות שלכם ויתן לכם פתרונות מהירים ומותאמים אישית.</p>
+                <a href="#contact" class="btn btn-primary">אני רוצה לתאם שיחה</a>
+            </div>
+            <div class="advantages-list">
+                <div class="advantage-item">
+                    <div class="advantage-number">01</div>
+                    <div class="advantage-info">
+                        <h3>יחס אישי בגובה העיניים</h3>
+                        <p>עבודה ישירה מול המעצבת – בלי אנשי תיווך, בלי עיכובים ומענה מדויק לכל צורך שלכם.</p>
+                    </div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-number">02</div>
+                    <div class="advantage-info">
+                        <h3>התמחות בעסקים קטנים</h3>
+                        <p>אני מכירה את האתגרים הייחודיים של עסקים קטנים (עד 4 עובדים) ויודעת להפיק מקסימום אימפקט בתקציב הנכון.</p>
+                    </div>
+                </div>
+                <div class="advantage-item">
+                    <div class="advantage-number">03</div>
+                    <div class="advantage-info">
+                        <h3>חשיבה תוצאתית ועסקית</h3>
+                        <p>העיצובים שלי מתוכננים ומיוצרים במטרה ברורה: למשוך את קהל היעד הנכון ולהגדיל מכירות.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- אזור תהליך עבודה -->
+        <section id="process" class="reveal">
+            <span class="section-title">איך זה עובד?</span>
+            <h2 class="section-heading">הדרך למותג המנצח שלכם ב-4 שלבים</h2>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-num">01</div>
+                    <h3 class="step-title">שיחת איפיון וסנכרון</h3>
+                    <p class="step-desc">נפגש בזום או בטלפון כדי להבין את העסק, המטרות שלכם וקהל היעד המדויק אליו אתם מכוונים.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">02</div>
+                    <h3 class="step-title">מחקר וגיבוש קונספט</h3>
+                    <p class="step-desc">אני חוקרת את המתחרים שלכם ובודקת מה עובד הכי טוב, ומגבשת כיוון קריאטיבי ופלטות צבעים.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">03</div>
+                    <h3 class="step-title">עיצוב ויצירת הסקיצות</h3>
+                    <p class="step-desc">השלב שבו הקסם קורה. אני מעצבת את החומרים הגרפיים ושולחת לכם לאישור ופידבק.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-num">04</div>
+                    <h3 class="step-title">ליטוש, דיוק ומסירה</h3>
+                    <p class="step-desc">מבצעים את התיקונים הנדרשים עד להגעה לתוצאה המושלמת, ומספקים לכם קבצים מוכנים לשימוש מידי.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- אזור המלצות לקוחות -->
+        <section id="testimonials" class="reveal">
+            <span class="section-title">לקוחות מספרים</span>
+            <h2 class="section-heading">ההצלחה שלהם היא הגאווה שלי</h2>
+            
+            <div class="testimonial-slider">
+                <!-- המלצה 1 -->
+                <div class="testimonial-item active-quote">
+                    <p class="quote-text">"העבודה עם ניקול שינתה לחלוטין את הדרך שבה העסק שלנו נתפס באינסטגרם. הפיד הפך לחלון ראווה יוקרתי ומדויק, וכמות הפניות האורגניות עלתה מהחודש הראשון."</p>
+                    <div class="quote-author">יונתן כהן</div>
+                    <div class="quote-company">מנכ״ל משותף, קליניקת רפאל</div>
+                </div>
+                <!-- המלצה 2 -->
+                <div class="testimonial-item">
+                    <p class="quote-text">"הגעתי לייעוץ מותג מתוך תחושה שאני מפספסת לקוחות פרימיום. ניקול עשתה לי סדר, בנתה לי שפה גרפית אחידה ונתנה לי ביטחון ענק לעמוד מול הלקוחות שלי."</p>
+                    <div class="quote-author">מיכל אהרוני</div>
+                    <div class="quote-company">מייסדת, אהרוני עיצוב פנים</div>
+                </div>
+                <!-- המלצה 3 -->
+                <div class="testimonial-item">
+                    <p class="quote-text">"מקצוענות ללא פשרות וזמינות מדהימה. כעסק קטן של שלושה אנשים, היינו צריכים מישהי שתרוץ איתנו בקצב מהיר וניקול פשוט עלתה על כל הציפיות שלנו."</p>
+                    <div class="quote-author">דניאל לוי</div>
+                    <div class="quote-company">שותף, סטודיו TechFlow</div>
+                </div>
+
+                <!-- נקודות ניווט לסליידר -->
+                <div class="slider-dots">
+                    <div class="dot active-dot" onclick="switchQuote(0)"></div>
+                    <div class="dot" onclick="switchQuote(1)"></div>
+                    <div class="dot" onclick="switchQuote(2)"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- אזור שאלות נפוצות -->
+        <section id="faq" class="reveal">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <span class="section-title">תשובות מהירות</span>
+                <h2 class="section-heading">שאלות נפוצות</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-trigger">
+                        <span>מה כולל תהליך הליווי ברשתות החברתיות?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>התהליך כולל אפיון פרופיל, עיצוב שפה גרפית קבועה, יצירת 9-12 פוסטים ראשונים לבניית פיד אסתטי, עיצוב תבניות לסטוריז והדרכה קצרה איך להשתמש בחומרים בקלות בעצמכם.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">
+                        <span>כמה סבבי תיקונים כלולים בכל פרויקט?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>כל פרויקט סטנדרטי כולל עד 3 סבבי תיקונים ודיוקים מקיפים. המטרה היא להגיע לתוצאה שתהיו שלמים איתה ב-100%, מתוך שיח פתוח ומקצועי.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-trigger">
+                        <span>האם את מעצבת גם אתרי אינטרנט או רק רשתות חברתיות?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-content">
+                        <p>אני מתמחה בעיצוב ויזואלי לרשתות חברתיות, מיתוג וייעוץ. עם זאת, אני מעצבת דפי נחיתה וממשקים דיגיטליים (UI) ומעבירה את העיצובים המוכנים למפתחים חיצוניים.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- אזור יצירת קשר -->
+        <section id="contact" class="reveal">
+            <div class="contact-info-side">
+                <span class="section-title">בואו נדבר קריאייטיב</span>
+                <h2 class="section-heading">מוכנים לקחת את המותג שלכם לשלב הבא?</h2>
+                <p style="color: var(--text-muted);">השאירו פרטים ונחזור אליכם תוך 24 שעות עסקים לשיחת היכרות ראשונית, ללא שום התחייבות מצדכם.</p>
+                
+                <div class="contact-details">
+                    <div class="contact-method">
+                        <svg class="contact-method-icon" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        <span>hello@nw-studio.co.il</span>
+                    </div>
+                    <div class="contact-method">
+                        <svg class="contact-method-icon" viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                        <span>054-1234567</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <!-- הטופס עצמו -->
+                <form id="nwContactForm" onsubmit="handleFormSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">שם מלא *</label>
+                        <input type="text" id="name" class="form-control" required placeholder="ישראל ישראלי">
+                    </div>
+                    <div class="form-group">
+                        <label for="business">שם העסק / חברה</label>
+                        <input type="text" id="business" class="form-control" placeholder="העסק שלי בע״מ">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">דואר אלקטרוני *</label>
+                        <input type="email" id="email" class="form-control" required placeholder="name@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">איך אוכל לעזור לך? *</label>
+                        <textarea id="message" class="form-control" required placeholder="ספרו לי קצת על הפרויקט שלכם..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">שליחת הודעה</button>
+                </form>
+
+                <!-- שכבת הודעת הצלחה חלקה -->
+                <div class="form-success-overlay" id="successOverlay">
+                    <div class="success-icon">✓</div>
+                    <h3>תודה רבה, ההודעה נשלחה בהצלחה!</h3>
+                    <p style="color: var(--text-muted); margin-top: 10px;">אני כבר מתחילה לעבור על הפרטים ואצור איתך קשר בהקדם האפשרי.</p>
+                    <button class="btn btn-outline" style="margin-top: 25px;" onclick="resetContactForm()">שליחת הודעה נוספת</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- פוטר האתר -->
+    <footer>
+        <div class="footer-container">
+            <a href="#hero" class="footer-logo">NW<span>.</span></a>
+            <div class="footer-copy">
+                &copy; 2026 NW Studio. כל הזכויות שמורות למעצבת. נבנה עבור עסקים פורצי דרך.
+            </div>
+        </div>
+    </footer>
+
+    <!-- לוגיקה דינמית ב-JavaScript -->
+    <script>
+        // 1. תפריט מובייל והמבורגר
+        const burger = document.querySelector('.burger');
+        const navContainer = document.querySelector('.nav-container');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        burger.addEventListener('click', () => {
+            navContainer.classList.toggle('nav-active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navContainer.classList.remove('nav-active');
+            });
+        });
+
+        // 2. סימון דינמי של התפריט הפעיל בזמן גלילה
+        const sections = document.querySelectorAll('section');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(a => {
+                a.classList.remove('active-link');
+                if (a.getAttribute('href').includes(current)) {
+                    a.classList.add('active-link');
+                }
+            });
+        });
+
+        // 3. אנימציית הופעה עדינה של אלמנטים בזמן גלילה (Intersection Observer)
+        const revealElements = document.querySelectorAll('.reveal');
+        const observerOptions = {
+            root: null,
+            threshold: 0.15,
+            rootMargin: "0px"
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // הפעלת האנימציה פעם אחת בלבד
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // 4. סליידר המלצות לקוחות
+        let currentQuoteIndex = 0;
+        const quotes = document.querySelectorAll('.testimonial-item');
+        const dots = document.querySelectorAll('.dot');
+
+        function switchQuote(index) {
+            quotes[currentQuoteIndex].classList.remove('active-quote');
+            dots[currentQuoteIndex].classList.remove('active-dot');
+            
+            currentQuoteIndex = index;
+            
+            quotes[currentQuoteIndex].classList.add('active-quote');
+            dots[currentQuoteIndex].classList.add('active-dot');
+        }
+
+        // מעבר אוטומטי עדין כל 6 שניות
+        setInterval(() => {
+            let nextIndex = (currentQuoteIndex + 1) % quotes.length;
+            switchQuote(nextIndex);
+        }, 6000);
+
+        // 5. אקורדיון שאלות נפוצות
+        const faqTriggers = document.querySelectorAll('.faq-trigger');
+
+        faqTriggers.forEach(trigger => {
+            trigger.addEventListener('click', () => {
+                const parent = trigger.parentElement;
+                const isActive = parent.classList.contains('active');
+                
+                // סגירת כל שאר השאלות הפתוחות
+                document.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+                
+                if (!isActive) {
+                    parent.classList.add('active');
+                }
+            });
+        });
+
+        // 6. ניהול טופס יצירת קשר והצגת הודעת הצלחה מעוצבת
+        function handleFormSubmit(event) {
+            event.preventDefault(); // מניעת רענון עמוד אמיתי
+            
+            // כאן מתבצעת הדמיית שליחה – מראה יוקרתי ואנימציה חלקה
+            const overlay = document.getElementById('successOverlay');
+            overlay.classList.add('show');
+        }
+
+        function resetContactForm() {
+            const form = document.getElementById('nwContactForm');
+            const overlay = document.getElementById('successOverlay');
+            
+            form.reset(); // איפוס השדות
+            overlay.classList.remove('show'); // העלמת מסך ההצלחה
+        }
+    </script>
+</body>
+</html>
